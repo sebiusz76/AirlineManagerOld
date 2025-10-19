@@ -1,0 +1,15 @@
+﻿@model List<AirlineManager.Models.Language>
+@{
+    var currentLang = ViewBag.CurrentLanguage as string ?? "en";
+}
+
+<form asp-controller="Localization" asp-action="SetLanguage" method="post" class="language-selector-form">
+    <select name="langCode" onchange="this.form.submit()" class="form-select">
+        @foreach (var lang in Model)
+        {
+            <option value="@lang.Code" selected="@(lang.Code == currentLang ? "selected" : null)">
+                @lang.Code.ToUpper()
+            </option>
+        }
+    </select>
+</form>

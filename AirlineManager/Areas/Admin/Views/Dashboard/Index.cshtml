@@ -1,6 +1,11 @@
-﻿@{
+﻿@using AirlineManager.Services
+@inject ITranslationService T
+
+@{
     ViewData["Title"] = "Dashboard";
 }
 
-<h2>Panel administratora</h2>
-<p>Witaj w strefie administracyjnej AirlineManager.</p>
+<h2>@T.Translate("Dashboard_Title")</h2>
+<p>@T.Translate("Dashboard_Welcome")</p>
+
+<vc:language-selector />

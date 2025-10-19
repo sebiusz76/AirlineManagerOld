@@ -1,0 +1,28 @@
+﻿
+
+
+
+
+@{
+    ViewData["Title"] = "Test Language Selector";
+}
+
+<h2>Strona testowa</h2>
+<hr />
+Komponenty
+<div>
+    <vc:test />    
+</div>
+<div>
+    <vc:language-selector />
+</div>
+
+<hr />
+Await
+<div>
+    @await Component.InvokeAsync("Test")
+</div>
+
+<div>
+    @await Component.InvokeAsync("LanguageSelector")
+</div>
