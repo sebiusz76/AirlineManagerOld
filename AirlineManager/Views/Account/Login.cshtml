@@ -1,0 +1,14 @@
+﻿@model LoginViewModel
+
+<h2>Logowanie</h2>
+
+<form asp-action="Login" method="post">
+    <label asp-for="Email">Email</label>
+    <input asp-for="Email" class="form-control" />
+    
+    <label asp-for="Password">Hasło</label>
+    <input asp-for="Password" class="form-control" type="password" />
+    
+    <input asp-for="RememberMe" type="checkbox" /> Zapamiętaj mnie
+    <button type="submit" class="btn btn-primary">Zaloguj</button>
+</form>
