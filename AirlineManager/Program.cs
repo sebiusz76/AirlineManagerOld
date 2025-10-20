@@ -19,6 +19,8 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
 
 // Add services to the container.
 builder.Services.AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization()
     .AddRazorRuntimeCompilation();
 
 // Add translation service

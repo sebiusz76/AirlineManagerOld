@@ -1,14 +1,24 @@
 ﻿@model LoginViewModel
 
-<h2>Logowanie</h2>
+<h2>@T.Translate("SignIn_Title")</h2>
 
 <form asp-action="Login" method="post">
-    <label asp-for="Email">Email</label>
+    @Html.AntiForgeryToken()
+
+    <div asp-validation-summary="All" class="text-danger"></div>
+
+    <label asp-for="Email">@T.Translate("Email")</label>
     <input asp-for="Email" class="form-control" />
-    
-    <label asp-for="Password">Hasło</label>
+    <span asp-validation-for="Email" class="text-danger"></span>
+
+
+    <label asp-for="Password">@T.Translate("Password")</label>
     <input asp-for="Password" class="form-control" type="password" />
-    
-    <input asp-for="RememberMe" type="checkbox" /> Zapamiętaj mnie
-    <button type="submit" class="btn btn-primary">Zaloguj</button>
+    <span asp-validation-for="Password" class="text-danger"></span>
+
+    <input asp-for="RememberMe" type="checkbox" /> @T.Translate("Remember_Me")
+
+    <button type="submit" class="btn btn-primary">@T.Translate("Login_Button")</button>
 </form>
+
+
