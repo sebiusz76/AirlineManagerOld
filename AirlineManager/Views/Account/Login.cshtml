@@ -5,20 +5,30 @@
 <form asp-action="Login" method="post">
     @Html.AntiForgeryToken()
 
-    <div asp-validation-summary="All" class="text-danger"></div>
+    @* <div asp-validation-summary="All" class="text-danger"></div> *@
 
-    <label asp-for="Email">@T.Translate("Email")</label>
-    <input asp-for="Email" class="form-control" />
-    <span asp-validation-for="Email" class="text-danger"></span>
+    @if (!ViewData.ModelState.IsValid && ViewData.ModelState.ErrorCount > 0)
+    {
+        <div asp-validation-summary="All" class="alert alert-danger"></div>
+    }
 
+    <div class="mb-3">
+        <label asp-for="Email">@T.Translate("Email")</label>
+        <input asp-for="Email" class="form-control" />
+        <span asp-validation-for="Email" class="text-danger"></span>
+    </div>
 
-    <label asp-for="Password">@T.Translate("Password")</label>
-    <input asp-for="Password" class="form-control" type="password" />
-    <span asp-validation-for="Password" class="text-danger"></span>
+    <div class="mb-3">
+        <label asp-for="Password">@T.Translate("Password")</label>
+        <input asp-for="Password" class="form-control" type="password" />
+        <span asp-validation-for="Password" class="text-danger"></span>
+    </div>
 
-    <input asp-for="RememberMe" type="checkbox" /> @T.Translate("Remember_Me")
+    <div class="mb-3">
+        <input asp-for="RememberMe" type="checkbox" /> @T.Translate("Remember_Me")
+    </div>
 
-    <button type="submit" class="btn btn-primary">@T.Translate("Login_Button")</button>
+    <button type="submit" class="btn btn-primary w-100">@T.Translate("Login_Button")</button>
 </form>
 
 
