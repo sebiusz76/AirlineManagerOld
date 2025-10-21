@@ -4,17 +4,17 @@ namespace AirlineManager.Models
 {
     public class RegisterViewModel
     {
-        [Required]
+        [Required(ErrorMessage = "Email_Required")]
         [EmailAddress]
         public string Email { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Password_Required")]
         [DataType(DataType.Password)]
         public string Password { get; set; }
 
-        [Required]
+        [Required(ErrorMessage = "Confirm_Password_Required")]        
         [DataType(DataType.Password)]
-        [Compare("Password", ErrorMessage = "Hasła muszą być identyczne.")]
+        [Compare("Password", ErrorMessage = "Compare_Password")]
         public string ConfirmPassword { get; set; }
 
     }

@@ -3,6 +3,7 @@ using AirlineManager.Models;
 using AirlineManager.Services;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.DependencyInjection;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -17,15 +18,25 @@ builder.Services.AddDefaultIdentity<ApplicationUser>(options =>
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
-// Add services to the container.
-builder.Services.AddControllersWithViews()
-    .AddViewLocalization()
-    .AddDataAnnotationsLocalization()
-    .AddRazorRuntimeCompilation();
-
 // Add translation service
 builder.Services.AddScoped<ITranslationService, TranslationService>();
 builder.Services.AddScoped<ILanguageService, LanguageService>();
+
+var sp = builder.Services.BuildServiceProvider();
+
+
+// Add services to the container.
+builder.Services.AddControllersWithViews()
+    .AddViewLocalization()
+    .AddDataAnnotationsLocalization(options =>
+    {
+        options.DataAnnotationLocalizerProvider = (type, factory) =>
+        {
+            var translator = sp.GetRequiredService<ITranslationService>();
+            return new DbTranslationLocalizer(translator);
+        };
+    })
+    .AddRazorRuntimeCompilation();
 
 // Add HttpContextAccessor
 builder.Services.AddHttpContextAccessor();
